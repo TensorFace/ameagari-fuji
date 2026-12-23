@@ -28,7 +28,7 @@ Try taking the same route twice. On the second pass, look down. The lettering on
 | **1 – 6** | Jump to the street, crossing, parking lot, vending machines, entrance or aisles |
 | **H** or **?** | Open the controls, change quality or save a clean PNG |
 
-On a touchscreen, move with the left thumbstick and swipe to turn. Landscape works best. The controls panel is in Simplified Chinese, and the shop signs are in Japanese.
+On a touchscreen, move with the left thumbstick and swipe to turn. Landscape works best. The controls are in English. Shop signs and product labels are in Japanese.
 
 ## Rendering the scene
 
@@ -50,7 +50,7 @@ npm install
 npm run build
 ```
 
-Open `Fuji.html` in a browser with hardware acceleration, WebGL 2 and floating-point render targets. On slower hardware, press **H** and click the quality button twice to switch from **Auto** to **Performance**.
+Open `Fuji.html` in a browser with hardware acceleration, WebGL 2 and floating-point render targets. On slower hardware, press **H** and click **Quality** twice to switch from **Auto** to **Performance**.
 
 See the [development guide](docs/development.md) for the scene layout, offline tests, lighting bake and video capture.
 

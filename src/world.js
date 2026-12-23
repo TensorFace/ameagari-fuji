@@ -121,12 +121,12 @@ export async function makeWorld(renderer, stage = async () => {}) {
   camera.position.set(3, 1.72, 23)
   camera.rotation.set(0.073, 0.109, 0, 'YXZ')
   const distance = buildDistance()
-  await stage('铺设雨后的街道', 0.29)
+  await stage('Building the rain-soaked street', 0.29)
   const planar = makeMirror(),
     ctx = { reflection: planar.reflection }
   const ground = buildGround(scene, ctx)
   const town = buildTown(scene)
-  await stage('点亮店铺和街灯', 0.53)
+  await stage('Lighting the shop and street', 0.53)
   const store = buildStore(scene, ctx)
   const props = buildProps(scene, ctx)
   const lighting = illuminate(scene, props, ground)
@@ -134,7 +134,7 @@ export async function makeWorld(renderer, stage = async () => {}) {
   scene.traverse((obj) => {
     if (obj.userData.noMirror) omit.push(obj)
   })
-  await stage('采集环境反射', 0.78)
+  await stage('Capturing reflections', 0.78)
   const probes = captureSurroundings(renderer, distance, scene, omit)
   const fx = lens(renderer)
   const gl = renderer.getContext()

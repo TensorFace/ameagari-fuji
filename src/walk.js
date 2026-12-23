@@ -4,12 +4,12 @@ import { route, tourLength } from './tour.js'
 
 const clamp = T.MathUtils.clamp
 const places = [
-  ['街对面', 4.25, 23.8, 0.095, 0.078, 49],
-  ['斑马线', -10.18, 21.78, -0.386, 0.06, 54],
-  ['停车场', -4.46, 12.6, -0.243, 0.036, 58],
-  ['售货机', -10.67, 5.67, -0.62, 0.02, 63],
-  ['玻璃门前', 0, 3.9, 0, 0.028, 64],
-  ['店内货架', 0.03, -1.58, 0, -0.087, 64],
+  ['Across the road', 4.25, 23.8, 0.095, 0.078, 49],
+  ['Crosswalk', -10.18, 21.78, -0.386, 0.06, 54],
+  ['Parking lot', -4.46, 12.6, -0.243, 0.036, 58],
+  ['Vending machines', -10.67, 5.67, -0.62, 0.02, 63],
+  ['Entrance', 0, 3.9, 0, 0.028, 64],
+  ['Store aisles', 0.03, -1.58, 0, -0.087, 64],
 ]
 export function walking(world, ui) {
   const canvas = world.renderer.domElement
@@ -74,6 +74,8 @@ export function walking(world, ui) {
     }
     return true
   }
+  const tourButton = byId('tour')
+  const startLabel = tourButton.textContent
   function setTour(active) {
     if (active) {
       jump(0)
@@ -83,7 +85,7 @@ export function walking(world, ui) {
       help.style.opacity = mobile ? 0.6 : 0
     }
     tourTime = active ? 0 : -1
-    byId('tour').textContent = active ? '结束自动步行' : '自动步行 · 39 秒'
+    tourButton.textContent = active ? 'Stop walk' : startLabel
   }
   function showPanel(v) {
     unlockedLook(false)
@@ -372,7 +374,7 @@ export function walking(world, ui) {
     b.onclick = () => jump(i)
     byId('spots').append(b)
   })
-  byId('tour').onclick = () => {
+  tourButton.onclick = () => {
     showPanel(false)
     setTour(tourTime < 0)
   }
@@ -381,11 +383,17 @@ export function walking(world, ui) {
     ui.save()
   }
   byId('quality').onclick = (e) => {
-    e.target.textContent = '画质 · ' + ui.cycle()
+    e.target.textContent = 'Quality · ' + ui.cycle()
   }
   if (mobile) {
-    hint.textContent = '左侧摇杆行走　滑动画面环顾　点 ? 切换机位'
-    byId('guide').textContent = '用左下方摇杆移动，另一只手滑动画面转身。横屏可看见完整街景。'
+    hint.textContent = 'Move with the stick · Swipe to look · Tap ? for controls'
+    canvas.setAttribute(
+      'aria-label',
+      'A convenience store near Mount Fuji. Use the stick to walk and swipe to look around.'
+    )
+    byId('guide').classList.add('touch')
+    byId('guide').textContent =
+      'Use the left stick to walk and swipe to look. Either action ends the guided walk.'
   }
   jump(0)
   function start() {

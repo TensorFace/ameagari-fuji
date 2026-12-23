@@ -36,7 +36,14 @@ try {
   await page.goto(entry)
   await until(() => window.failed || document.getElementById('loading').hidden, 60000)
   assert.equal(await page.evaluate(() => !!window.failed), false)
-  assert.match(await page.title(), /富士山/)
+  assert.match(await page.title(), /Mount Fuji/)
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en')
+  const controls = await page.locator('body > :not(script)').evaluateAll((nodes) =>
+    nodes.map((el) => [el.textContent, el.getAttribute('aria-label')]).flat().join(' ')
+  )
+  assert.doesNotMatch(controls, /\p{Script=Han}/u)
+  assert.equal(await page.locator('#spots button').count(), 6)
+  assert.equal(await page.locator('#tour').textContent(), 'Guided walk · 39 s')
   const samples = Array.from({ length: Math.floor(tourLength * 120) + 1 }, (_, i) => route(i / 120).slice(0, 2))
   assert.equal(
     await page.evaluate((coords) => coords.findIndex(([x, z]) => !app.walker.free(x, z)), samples),
@@ -56,9 +63,11 @@ try {
   await until(() => app.walker.tourTime > 0.4)
   await key('h')
   assert.ok(await page.locator('#keys').isVisible())
+  assert.equal(await page.locator('#tour').textContent(), 'Stop walk')
   await key('h')
   await walk('KeyA', () => app.walker.player.x < 3.2)
   assert.equal(await page.evaluate(() => app.walker.tourTime), -1)
+  assert.equal(await page.locator('#tour').textContent(), 'Guided walk · 39 s')
   await key('2')
   await page.waitForTimeout(680)
   await frame('02-crossing')
@@ -100,6 +109,7 @@ try {
     await page.locator('#quality').click()
     await page.waitForTimeout(220)
     assert.equal((await stats()).quality, q)
+    assert.equal(await page.locator('#quality').textContent(), 'Quality · ' + ['Auto', 'High', 'Performance'][q])
     assert.equal(await page.evaluate(() => app.world.renderer.getContext().getError()), 0)
   }
   const saved = page.waitForEvent('download')

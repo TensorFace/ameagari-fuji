@@ -14,18 +14,18 @@ async function run() {
   const canvas = $('#view'),
     gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' })
   if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float')))
-    throw Error('请在支持 WebGL 2 和浮点渲染的浏览器中打开，并启用硬件加速。')
+    throw Error('Enable hardware acceleration and use a browser that supports WebGL 2 and floating-point render targets.')
   const renderer = new T.WebGLRenderer({ canvas, context: gl, alpha: false })
   renderer.info.autoReset = false
   renderer.setPixelRatio(1)
   renderer.setSize(innerWidth, innerHeight, false)
   const world = await makeWorld(renderer, stage)
-  await stage('调整相机曝光', 0.95)
+  await stage('Adjusting camera exposure', 0.95)
   let quality = 0,
     saved = false,
     scale = 1,
     started = false
-  const levels = ['自动', '高清', '流畅']
+  const levels = ['Auto', 'High', 'Performance']
   const walker = walking(world, {
     save: () => {
       saved = true
@@ -110,7 +110,7 @@ async function run() {
     e.preventDefault()
     loading.hidden = false
     loading.style.opacity = 1
-    $('#status').textContent = '图形上下文已中断，正在等待恢复。'
+    $('#status').textContent = 'Graphics interrupted. Waiting for WebGL to recover…'
   })
   canvas.addEventListener('webglcontextrestored', () => location.reload())
   if (location.hash === '#inspect') {

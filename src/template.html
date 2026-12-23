@@ -1,18 +1,17 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#0a1022" />
-    <title>雨上がり · 富士山下的便利店</title>
+    <title>Ameagari · After the Rain at Mount Fuji</title>
     <style>
       :root {
         color-scheme: dark;
         font:
           14px/1.7 -apple-system,
           BlinkMacSystemFont,
-          'Hiragino Sans',
-          'Microsoft YaHei',
+          'Segoe UI',
           sans-serif;
       }
       * {
@@ -57,11 +56,10 @@
       }
       #loading b {
         font:
-          500 27px/1.6 'Hiragino Mincho ProN',
-          'Songti SC',
+          500 27px/1.6 Georgia,
           serif;
-        letter-spacing: 0.28em;
-        margin-right: -0.28em;
+        letter-spacing: 0.12em;
+        margin-right: -0.12em;
       }
       #status {
         margin-top: 16px;
@@ -160,9 +158,9 @@
       #keys {
         left: 50%;
         top: 50%;
-        width: min(380px, 92vw);
+        width: min(420px, 94vw);
         transform: translate(-50%, -50%);
-        padding: 25px 26px 22px;
+        padding: 22px clamp(14px, 5vw, 26px);
         background: linear-gradient(125deg, #101827ee, #101221df);
         box-shadow: 0 20px 65px #04081752;
         backdrop-filter: blur(24px);
@@ -173,10 +171,9 @@
       }
       #keys h1 {
         font:
-          500 25px 'Hiragino Mincho ProN',
-          'Songti SC',
+          500 25px Georgia,
           serif;
-        letter-spacing: 0.22em;
+        letter-spacing: 0.03em;
         margin: 0 0 6px;
       }
       #keys p {
@@ -199,6 +196,32 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 7px;
+      }
+      #spots button {
+        display: flex;
+        align-items: center;
+        line-height: 1.3;
+      }
+      #guide {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        margin: 17px 0;
+        font-size: 13px;
+        color: #d7dbe5;
+      }
+      #guide.touch {
+        display: block;
+      }
+      #guide span {
+        display: flex;
+        align-items: center;
+        line-height: 1.4;
+      }
+      #guide kbd {
+        text-align: center;
+        min-width: 54px;
+        margin-right: 9px;
       }
       #keys #close {
         float: right;
@@ -255,10 +278,36 @@
           opacity: 0.85;
         }
       }
+      @media (max-width: 380px) {
+        #spots button, #guide {
+          font-size: 12px;
+        }
+        #spots button {
+          padding: 8px 5px;
+        }
+        #guide kbd {
+          min-width: 44px;
+          margin-right: 6px;
+        }
+      }
+      @media (max-height: 670px) {
+        #keys {
+          padding-block: 12px;
+        }
+        #keys p,
+        #guide,
+        #keys small {
+          margin: 7px 0;
+        }
+        #keys small {
+          margin-bottom: 0;
+          line-height: 1.45;
+        }
+      }
       @media (max-height: 520px) and (min-width: 560px) {
         #keys {
-          width: 560px;
-          padding: 16px 20px;
+          width: min(650px, 96vw);
+          padding-inline: 20px;
         }
         #keys h1 {
           font-size: 19px;
@@ -266,14 +315,17 @@
         #spots {
           grid-template-columns: repeat(3, 1fr);
         }
-        #keys p,
-        #keys small {
-          margin: 7px 0;
+        #guide {
+          grid-template-columns: repeat(4, 1fr);
+          font-size: 12px;
+        }
+        #actions {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 7px;
         }
         #keys .block {
-          width: 32%;
-          margin: 0 0.3%;
-          vertical-align: top;
+          margin: 0;
         }
         #keys small {
           letter-spacing: -0.01em;
@@ -292,7 +344,7 @@
     <canvas
       id="view"
       tabindex="0"
-      aria-label="山梨县郊外的便利店。按 W A S D 行走，拖动环顾，按 H 查看操作。"
+      aria-label="A convenience store near Mount Fuji. Use WASD to walk, drag to look around and press H for controls."
     ></canvas>
     <div id="loading">
       <svg viewBox="0 0 90 50" fill="none">
@@ -304,32 +356,42 @@
           stroke-linejoin="round"
         />
       </svg>
-      <b>雨上がり</b>
+      <b>After the Rain</b>
       <div id="meter"><i></i></div>
-      <div id="status" role="status">正在准备黄昏天光</div>
+      <div id="status" role="status">Preparing the evening sky</div>
     </div>
     <div id="hint" hidden>
-      <span><kbd>WASD</kbd>行走</span><span>拖动环顾</span><span><kbd>1–6</kbd>切换机位</span
-      ><span><kbd>T</kbd>自动步行</span><span><kbd>H</kbd>操作</span>
+      <span><kbd>WASD</kbd>Walk</span><span>Drag to look</span><span><kbd>1–6</kbd>Views</span>
+      <span><kbd>T</kbd>Guided walk</span><span><kbd>H</kbd>Controls</span>
     </div>
-    <button id="help" aria-label="查看操作与机位" hidden>?</button>
-    <div id="notice" hidden role="status">自由环顾已开启　单击或按 Esc 退出</div>
-    <section id="keys" hidden aria-label="操作与机位">
-      <button id="close" aria-label="关闭">×</button>
-      <h1>雨上がり</h1>
-      <p>沿斑马线过街，走近玻璃门即可进店。</p>
+    <button id="help" aria-label="Show controls and viewpoints" hidden>?</button>
+    <div id="notice" hidden role="status">Free look on · Click or press Esc to exit</div>
+    <section id="keys" hidden aria-label="Controls and viewpoints">
+      <button id="close" aria-label="Close controls">×</button>
+      <h1>Controls</h1>
+      <p>Walk up to the glass doors to enter the shop.</p>
       <div id="spots"></div>
-      <p id="guide">
-        WASD 行走，Shift 加速，方向键或拖动转身。单击进入自由环顾，Esc 退出。滚轮调整焦距，F 全屏，H
-        查看操作。按 T 自动步行，移动或转身即可接管。
-      </p>
-      <button id="tour" class="block">自动步行 · 39 秒</button>
-      <button id="capture" class="block">保存此刻的画面</button>
-      <button id="quality" class="block">画质 · 自动</button>
+      <div id="guide">
+        <span><kbd>WASD</kbd>Walk</span>
+        <span><kbd>Shift</kbd>Walk faster</span>
+        <span><kbd>Drag</kbd>Look around</span>
+        <span><kbd>←↑↓→</kbd>Look around</span>
+        <span><kbd>Click</kbd>Free look</span>
+        <span><kbd>Esc</kbd>Exit free look</span>
+        <span><kbd>Scroll</kbd>Zoom</span>
+        <span><kbd>F</kbd>Fullscreen</span>
+        <span><kbd>T</kbd>Guided walk</span>
+        <span><kbd>H</kbd>Controls</span>
+      </div>
+      <div id="actions">
+        <button id="tour" class="block">Guided walk · 39 s</button>
+        <button id="capture" class="block">Save PNG</button>
+        <button id="quality" class="block">Quality · Auto</button>
+      </div>
       <small>
-        <span>山梨 · 虚构街景　／　AOBA MART</span><br />
-        <span>地形加工自日本国土地理院 DEM10B</span><br />
-        <span>天光来自 Poly Haven · Greg Zaal &amp; Jarod Guest</span>
+        <span>AOBA MART · Yamanashi, Japan</span><br />
+        <span>Terrain adapted from GSI Japan DEM10B</span><br />
+        <span>Sky by Greg Zaal &amp; Jarod Guest · Poly Haven</span>
       </small>
     </section>
     <div id="stick" class="pad" hidden><span></span></div>
