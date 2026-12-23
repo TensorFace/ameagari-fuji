@@ -4,11 +4,15 @@ A first-person walk to a Japanese convenience store beneath Mount Fuji, built wi
 
 ![Sunset on Mount Fuji above AOBA MART, with the shop lights reflected in the wet road](docs/fuji.jpg)
 
-**[Download Fuji.html](https://github.com/TensorFace/ameagari-fuji/releases/latest/download/Fuji.html)** · [Six views of the scene](docs/views.jpg) · [Build from source](#build-from-source)
+**[Download Fuji.html](https://github.com/TensorFace/ameagari-fuji/releases/latest/download/Fuji.html)** · [Watch the 39-second walk](#the-walk) · [Six views of the scene](docs/views.jpg) · [Build from source](#build-from-source)
 
 Open the downloaded file in a desktop browser and press **T** for a 39-second walk. Everything runs locally, including the terrain, lighting and textures. No server or internet connection is needed.
 
 ## The walk
+
+https://github.com/user-attachments/assets/18a6ca9a-e4cf-44a4-82ac-89f720e5dcfb
+
+*39 seconds · Recorded in Three.js · No audio* · [Download the 1080p video (MP4, 39 MB)](https://github.com/TensorFace/ameagari-fuji/releases/download/v1.0.0/Walk.mp4)
 
 Start across the road as the last sunlight reaches the snow on Mount Fuji. Cross at the zebra stripes, pass the vending machines and walk through the sliding doors at AOBA MART. From the drinks aisle, turn around to see the street through the glass.
 
