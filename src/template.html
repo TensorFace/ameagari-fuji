@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1022" />
+    <title>雨上がり · 富士山下的便利店</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font:
+          14px/1.7 -apple-system,
+          BlinkMacSystemFont,
+          'Hiragino Sans',
+          'Microsoft YaHei',
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      body {
+        margin: 0;
+        background: #090d19;
+        color: #f8f5f1;
+        overflow: hidden;
+      }
+      #view,
+      #loading {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      #view {
+        display: block;
+        outline: 0;
+        cursor: grab;
+      }
+      #view:active {
+        cursor: grabbing;
+      }
+      #loading {
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        background: radial-gradient(ellipse at 50% 115%, #714757, #282036 40%, #101728 80%);
+        transition: opacity 0.65s;
+        z-index: 9;
+      }
+      #loading svg {
+        width: 78px;
+        height: 44px;
+        margin-bottom: 1.8em;
+      }
+      #loading b {
+        font:
+          500 27px/1.6 'Hiragino Mincho ProN',
+          'Songti SC',
+          serif;
+        letter-spacing: 0.28em;
+        margin-right: -0.28em;
+      }
+      #status {
+        margin-top: 16px;
+        color: #c7c6d1;
+        font-size: 12px;
+        letter-spacing: 0.13em;
+        max-width: min(460px, 90vw);
+        text-align: center;
+      }
+      #meter {
+        height: 1px;
+        width: 156px;
+        background: #fff2;
+        margin-top: 20px;
+      }
+      #meter i {
+        background: #f5b69e;
+        display: block;
+        width: 8%;
+        height: 100%;
+        transition: width 0.4s;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      #hint,
+      #notice,
+      #help,
+      #keys,
+      .pad {
+        position: fixed;
+        z-index: 3;
+      }
+      #notice {
+        bottom: 32px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #080e1da8;
+        border: 1px solid #ffffff25;
+        padding: 7px 15px;
+        border-radius: 7px;
+        pointer-events: none;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      #hint {
+        bottom: max(env(safe-area-inset-bottom), 28px);
+        left: 50%;
+        white-space: nowrap;
+        transform: translateX(-50%);
+        padding: 9px 18px;
+        border: 1px solid #ffffff25;
+        border-radius: 7px;
+        background: #080e1da8;
+        backdrop-filter: blur(18px);
+        font-size: 12px;
+        color: #e6e7ee;
+        display: flex;
+        gap: 1.35em;
+        pointer-events: none;
+        transition: opacity 0.6s;
+      }
+      kbd {
+        font:
+          500 11px ui-monospace,
+          monospace;
+        letter-spacing: 0.08em;
+        color: white;
+        border: 1px solid #ffffff5a;
+        border-radius: 4px;
+        background: #fff1;
+        padding: 2px 5px;
+        margin-right: 6px;
+      }
+      #help {
+        bottom: max(24px, env(safe-area-inset-bottom));
+        right: max(24px, env(safe-area-inset-right));
+        width: 35px;
+        height: 35px;
+        border: 1px solid #fff5;
+        background: #0a10236b;
+        border-radius: 50%;
+        line-height: 1;
+        transition: opacity 0.5s;
+      }
+      #help:hover,
+      #help:focus-visible {
+        opacity: 1 !important;
+        background: #0d1427;
+      }
+      #keys {
+        left: 50%;
+        top: 50%;
+        width: min(380px, 92vw);
+        transform: translate(-50%, -50%);
+        padding: 25px 26px 22px;
+        background: linear-gradient(125deg, #101827ee, #101221df);
+        box-shadow: 0 20px 65px #04081752;
+        backdrop-filter: blur(24px);
+        border: 1px solid #ffffff30;
+        border-radius: 12px;
+        max-height: 94dvh;
+        overflow: auto;
+      }
+      #keys h1 {
+        font:
+          500 25px 'Hiragino Mincho ProN',
+          'Songti SC',
+          serif;
+        letter-spacing: 0.22em;
+        margin: 0 0 6px;
+      }
+      #keys p {
+        color: #c7cbd7;
+        margin: 10px 0 16px;
+        font-size: 13px;
+      }
+      #keys button {
+        background: #ffffff0b;
+        border: 1px solid #ffffff24;
+        border-radius: 5px;
+        padding: 8px;
+        text-align: left;
+        font-size: 13px;
+      }
+      #keys button:hover {
+        background: #fff2;
+      }
+      #spots {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      #keys #close {
+        float: right;
+        line-height: 1;
+        border: none;
+        background: transparent;
+        font-size: 20px;
+      }
+      #keys .block {
+        width: 100%;
+        text-align: center;
+        margin-top: 9px;
+      }
+      #keys small {
+        display: block;
+        color: #adb3c3;
+        font-size: 11px;
+        margin-top: 16px;
+      }
+      .pad {
+        height: 104px;
+        width: 104px;
+        border: 1px solid #ffffff5c;
+        background: #1b253923;
+        border-radius: 50%;
+        bottom: max(25px, env(safe-area-inset-bottom));
+        left: max(25px, env(safe-area-inset-left));
+        touch-action: none;
+      }
+      .pad span {
+        position: absolute;
+        left: 32px;
+        top: 32px;
+        width: 38px;
+        height: 38px;
+        border: 1px solid #fff7;
+        background: #ffffff36;
+        border-radius: 50%;
+      }
+      @media (max-width: 650px), (pointer: coarse) {
+        #hint {
+          bottom: auto;
+          top: max(18px, env(safe-area-inset-top));
+          font-size: 11px;
+          width: max-content;
+          max-width: calc(100vw - 26px);
+          flex-wrap: wrap;
+          justify-content: center;
+          row-gap: 5px;
+          white-space: normal;
+          text-align: center;
+        }
+        #help {
+          opacity: 0.85;
+        }
+      }
+      @media (max-height: 520px) and (min-width: 560px) {
+        #keys {
+          width: 560px;
+          padding: 16px 20px;
+        }
+        #keys h1 {
+          font-size: 19px;
+        }
+        #spots {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        #keys p,
+        #keys small {
+          margin: 7px 0;
+        }
+        #keys .block {
+          width: 32%;
+          margin: 0 0.3%;
+          vertical-align: top;
+        }
+        #keys small {
+          letter-spacing: -0.01em;
+          display: flex;
+          flex-wrap: wrap;
+          column-gap: 1.2em;
+          row-gap: 1px;
+        }
+        #keys small br {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      id="view"
+      tabindex="0"
+      aria-label="山梨县郊外的便利店。按 W A S D 行走，拖动环顾，按 H 查看操作。"
+    ></canvas>
+    <div id="loading">
+      <svg viewBox="0 0 90 50" fill="none">
+        <circle cx="61" cy="16" r="12" fill="#efa391" />
+        <path
+          d="M2 45Q22 38 36 14L48 14Q61 34 88 45M29 25L38 21L41 25L46 21L55 25"
+          stroke="#f4e9db"
+          stroke-width="1.7"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <b>雨上がり</b>
+      <div id="meter"><i></i></div>
+      <div id="status" role="status">正在准备黄昏天光</div>
+    </div>
+    <div id="hint" hidden>
+      <span><kbd>WASD</kbd>行走</span><span>拖动环顾</span><span><kbd>1–6</kbd>切换机位</span
+      ><span><kbd>T</kbd>自动步行</span><span><kbd>H</kbd>操作</span>
+    </div>
+    <button id="help" aria-label="查看操作与机位" hidden>?</button>
+    <div id="notice" hidden role="status">自由环顾已开启　单击或按 Esc 退出</div>
+    <section id="keys" hidden aria-label="操作与机位">
+      <button id="close" aria-label="关闭">×</button>
+      <h1>雨上がり</h1>
+      <p>沿斑马线过街，走近玻璃门即可进店。</p>
+      <div id="spots"></div>
+      <p id="guide">
+        WASD 行走，Shift 加速，方向键或拖动转身。单击进入自由环顾，Esc 退出。滚轮调整焦距，F 全屏，H
+        查看操作。按 T 自动步行，移动或转身即可接管。
+      </p>
+      <button id="tour" class="block">自动步行 · 39 秒</button>
+      <button id="capture" class="block">保存此刻的画面</button>
+      <button id="quality" class="block">画质 · 自动</button>
+      <small>
+        <span>山梨 · 虚构街景　／　AOBA MART</span><br />
+        <span>地形加工自日本国土地理院 DEM10B</span><br />
+        <span>天光来自 Poly Haven · Greg Zaal &amp; Jarod Guest</span>
+      </small>
+    </section>
+    <div id="stick" class="pad" hidden><span></span></div>
+    <!--APP-->
+  </body>
+</html>

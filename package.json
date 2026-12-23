@@ -1,0 +1,27 @@
+{
+  "name": "ameagari-fuji",
+  "version": "1.0.0",
+  "description": "A first-person Three.js walk to a Japanese convenience store beneath Mount Fuji after rain.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TensorFace/ameagari-fuji.git"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tools/verify.mjs",
+    "bake": "node tools/bake.mjs",
+    "record": "node tools/record.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "fflate": "0.8.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7",
+    "pngjs": "5.0.0",
+    "playwright": "1.64.1"
+  }
+}

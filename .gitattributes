@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.jpg binary
+src/elevation.js linguist-generated=true -diff
+src/sky-data.js linguist-generated=true -diff
+src/irradiance.js linguist-generated=true -diff

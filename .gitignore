@@ -1,0 +1,12 @@
+node_modules/
+Fuji.html
+*.mp4
+checks/
+.light/
+elevation/
+*.hdr
+*.exr
+.env
+.env.*
+.DS_Store
+*.log
