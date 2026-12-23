@@ -50,7 +50,7 @@ npm install
 npm run build
 ```
 
-Open `Fuji.html` in a browser with hardware acceleration, WebGL 2 and floating-point render targets. On slower hardware, press **H** and cycle the quality button to **流畅** (Performance).
+Open `Fuji.html` in a browser with hardware acceleration, WebGL 2 and floating-point render targets. On slower hardware, press **H** and click the quality button twice to switch from **Auto** to **Performance**.
 
 See the [development guide](docs/development.md) for the scene layout, offline tests, lighting bake and video capture.
 
