@@ -78,7 +78,7 @@ try {
       '-colorspace',
       'bt709',
       '-metadata',
-      'title=雨上がり • AOBA MART',
+      'title=Ameagari | The 39-second walk',
       output,
     ],
     { stdio: ['pipe', 'ignore', 'inherit'] }
